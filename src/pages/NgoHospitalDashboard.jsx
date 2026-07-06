@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { Table, ShieldAlert, Award, Activity, HeartHandshake, Eye, Edit2, AlertCircle, CheckCircle, RefreshCw, Filter, ListCollapse, ChevronRight } from 'lucide-react';
 
+const API_URL = "https://app-server-yqpg.onrender.com";
+
 const NgoHospitalDashboard = () => {
   const { apiHeaders } = useAuth();
   
@@ -49,7 +51,7 @@ const NgoHospitalDashboard = () => {
 
   const fetchEmergenciesOnly = async () => {
     try {
-      const response = await fetch('/api/emergencies', {
+      const response = await fetch(`${API_URL}/api/emergencies`, {
         headers: apiHeaders()
       });
       if (response.ok) {
@@ -63,7 +65,7 @@ const NgoHospitalDashboard = () => {
 
   const fetchVolunteers = async () => {
     try {
-      const response = await fetch('/api/auth/volunteers', {
+      const response = await fetch(`${API_URL}/api/auth/volunteers`, {
         headers: apiHeaders()
       });
       if (response.ok) {

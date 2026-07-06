@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ShieldAlert, MapPin, Image as ImageIcon, CheckCircle, RefreshCw, AlertTriangle, Clock, Activity, FileText } from 'lucide-react';
 
+const API_URL = "https://app-server-yqpg.onrender.com";
+
 const EMERGENCY_TYPES = [
   'Medical Incident',
   'Fire Hazard',
@@ -73,7 +75,7 @@ const CitizenDashboard = () => {
 
   const fetchMyEmergencies = async () => {
     try {
-      const response = await fetch(`/api/emergencies?citizenId=${user.id}`, {
+      const response = await fetch(`${API_URL}/api/emergencies?citizenId=${user.id}`, {
         headers: apiHeaders()
       });
       if (response.ok) {
@@ -121,7 +123,7 @@ const CitizenDashboard = () => {
     setSubmitting(true);
 
     try {
-      const response = await fetch('/api/emergencies', {
+      const response = await fetch(`${API_URL}/api/emergencies`, {
         method: 'POST',
         headers: apiHeaders(),
         body: JSON.stringify({

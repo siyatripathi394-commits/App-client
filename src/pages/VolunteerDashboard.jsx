@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext.jsx';
 import MapComponent from '../components/Map.jsx';
 import { AlertTriangle, MapPin, CheckCircle, Navigation, Shield, Clock, HeartHandshake, ListFilter } from 'lucide-react';
 
+const API_URL = "https://app-server-yqpg.onrender.com";
+
 const VolunteerDashboard = () => {
   const { apiHeaders, user } = useAuth();
   
@@ -68,7 +70,7 @@ const VolunteerDashboard = () => {
   const fetchNearbyEmergencies = async (lat, lng) => {
     setLoadingEmergencies(true);
     try {
-      const response = await fetch(`/api/emergencies/nearby?lat=${lat}&long=${lng}&maxDistance=50`, {
+      const response = await fetch(`${API_URL}/api/emergencies/nearby?lat=${lat}&long=${lng}&maxDistance=50`, {
         headers: apiHeaders()
       });
       if (response.ok) {
@@ -91,7 +93,7 @@ const VolunteerDashboard = () => {
     setSuccessMsg('');
     setProcessingId(id);
     try {
-      const response = await fetch(`/api/emergencies/${id}/assign`, {
+      const response = await fetch(`${API_URL}/api/emergencies/${id}/assign`, {
         method: 'PATCH',
         headers: apiHeaders(),
         body: JSON.stringify({}) // Emtpy body triggers self-assign in our router
